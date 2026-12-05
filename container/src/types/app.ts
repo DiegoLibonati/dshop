@@ -19,18 +19,15 @@ export interface FooterContent {
 export interface ProductAPI {
   id: number;
   title: string;
-  slug: string;
   price: number;
   description: string;
-  category: {
-    id: number;
-    name: string;
-    slug: string;
-    image: string;
-    creationAt: string;
-    updatedAt: string;
-  };
+  category: string;
   images: string[];
-  creationAt: string;
-  updatedAt: string;
+}
+
+export interface ProductListAPI {
+  products: ProductAPI[];
+  total: number;
+  skip: number;
+  limit: number;
 }

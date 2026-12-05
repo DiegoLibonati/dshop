@@ -20,7 +20,7 @@ From a visitor's point of view, DShop is a small but complete shopping experienc
 - **Product Detail page** - one page per product with an image gallery, product information (price, star rating, **color** and **size** selectors, a quantity counter and an **Add to Cart** action), an **All Reviews** section, and a **You Might Also Like** carousel of related items.
 - **Shared chrome** - a persistent header with category links (Shop, On Sale, New Arrivals, Brands) and a product search box, a top notification bar, and a footer with a newsletter sign-up form and Company / Help / FAQ / Resources link columns.
 
-The catalog (products, prices, images and reviews) is fetched at runtime from the public **[Platzi Fake Store API](https://api.escuelajs.co)**, so the app ships **no backend of its own**; in production an Nginx reverse proxy forwards `/api` requests to that external service.
+The catalog (products, prices, descriptions and images) is fetched at runtime from the public **[DummyJSON](https://dummyjson.com/docs/products)** products API and filtered down to its clothing, footwear and fashion-accessory categories, so the app ships **no backend of its own**; in production an Nginx reverse proxy forwards `/api/v1/products` requests to that external service and caches the responses (DummyJSON rate-limits each client IP, and every visitor reaches it through the server's single IP).
 
 ### What it demonstrates (the goal of the project)
 
@@ -357,7 +357,7 @@ VITE_REMOTE_PRODUCT_DETAIL_URL=http://localhost:3020/remoteEntry.js
 VITE_REMOTE_SHARED_CORE_URL=http://localhost:4000/remoteEntry.js
 VITE_REMOTE_SHARED_REACT_URL=http://localhost:4010/remoteEntry.js
 VITE_REMOTE_SHARED_ANGULAR_URL=http://localhost:4020/remoteEntry.js
-VITE_API_URL=https://api.escuelajs.co
+VITE_API_URL=https://dummyjson.com
 
 WATCHPACK_POLLING=true
 ```
@@ -377,7 +377,7 @@ APP_PORT=8180
 Key reference:
 
 - `VITE_REMOTE_*_URL`: location of the `remoteEntry.js` for each microfrontend the container loads.
-- `VITE_API_URL`: base URL of the external products API (escuelajs).
+- `VITE_API_URL`: base URL of the external products API (DummyJSON) that the dev server proxies `/api/v1/products` to.
 - `VITE_APP_NAME`: identifier the host MFE reports.
 - `VITE_REDIRECT_IF_ROUTE_NOT_EXISTS`: when `true`, unknown routes redirect to home.
 - `WATCHPACK_POLLING`: enables file-watch polling so hot-reload works inside Docker.

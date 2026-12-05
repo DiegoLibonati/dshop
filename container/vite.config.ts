@@ -105,9 +105,10 @@ export default defineConfig(({ mode }): UserConfig => {
       strictPort: true,
       cors: true,
       proxy: {
-        "/api/v1": {
-          target: env.VITE_API_URL || "https://api.escuelajs.co",
+        "/api/v1/products": {
+          target: env.VITE_API_URL || "https://dummyjson.com",
           changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/api\/v1/, ""),
         },
       },
     },

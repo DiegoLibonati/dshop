@@ -1,17 +1,31 @@
-import type { ProductAPI } from "@container/types/app";
+import type { ProductAPI, ProductListAPI } from "@container/types/app";
 import type { ResponseDirect } from "@container/types/responses";
+
+const PRODUCT_FIELDS = "title,price,description,category,images";
+
+const FASHION_CATEGORIES: ReadonlySet<string> = new Set([
+  "mens-shirts",
+  "mens-shoes",
+  "tops",
+  "womens-dresses",
+  "womens-shoes",
+  "womens-bags",
+  "sunglasses",
+]);
 
 const productService = {
   getAll: async (): Promise<ResponseDirect<ProductAPI[]>> => {
-    const response = await fetch(`/api/v1/products`);
+    const response = await fetch(`/api/v1/products?limit=0&select=${PRODUCT_FIELDS}`);
 
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
-    return (await response.json()) as ResponseDirect<ProductAPI[]>;
+    const { products } = (await response.json()) as ResponseDirect<ProductListAPI>;
+
+    return products.filter((product) => FASHION_CATEGORIES.has(product.category));
   },
 
   getById: async (id: number): Promise<ResponseDirect<ProductAPI>> => {
-    const response = await fetch(`/api/v1/products/${id}`);
+    const response = await fetch(`/api/v1/products/${id}?select=${PRODUCT_FIELDS}`);
 
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
