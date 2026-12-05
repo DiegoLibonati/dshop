@@ -57,11 +57,15 @@ describe("TopSellingSection", () => {
       await screen.findByText(lang.en.top_selling.title);
     });
 
-    it("should render a clickable entry for each clothes item", async () => {
+    it("should render each clothes item as a link to its product page", async () => {
       renderComponent();
 
-      expect(await screen.findByRole("button", { name: mockClothes[0]!.name })).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: mockClothes[1]!.name })).toBeInTheDocument();
+      for (const clothes of mockClothes) {
+        expect(await screen.findByRole("link", { name: clothes.name })).toHaveAttribute(
+          "href",
+          `/product/${clothes.id}`
+        );
+      }
       await screen.findByRole("button", {
         name: `${lang.en.top_selling.button_view_all}-gallery-button`,
       });
@@ -88,7 +92,7 @@ describe("TopSellingSection", () => {
       const user = userEvent.setup();
       renderComponent();
 
-      await user.click(await screen.findByRole("button", { name: mockClothes[0]!.name }));
+      await user.click(await screen.findByRole("link", { name: mockClothes[0]!.name }));
 
       expect(mockCallbacks.onNavigate).toHaveBeenCalledWith(`/product/${mockClothes[0]!.id}`);
       await screen.findByRole("button", {

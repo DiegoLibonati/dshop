@@ -18,11 +18,11 @@ const flushRemotes = async (container: HTMLElement): Promise<void> => {
 
 describe("PresentationSection", () => {
   describe("rendering", () => {
-    it("should render the presentation title and description", async () => {
+    it("should render the presentation title as the page h1 and the description", async () => {
       const { container } = renderComponent();
 
       expect(
-        screen.getByRole("heading", { level: 2, name: lang.en.presentation.title })
+        screen.getByRole("heading", { level: 1, name: lang.en.presentation.title })
       ).toBeInTheDocument();
       expect(screen.getByText(lang.en.presentation.description)).toBeInTheDocument();
 
@@ -42,10 +42,11 @@ describe("PresentationSection", () => {
       await flushRemotes(container);
     });
 
-    it("should render the mobile and desktop presentation illustrations", async () => {
+    it("should render the mobile and desktop illustrations with a descriptive alt text", async () => {
       const { container } = renderComponent();
 
-      expect(screen.getAllByAltText("presentation-mobile-img")).toHaveLength(2);
+      expect(screen.getAllByAltText(lang.en.presentation.image_alt)).toHaveLength(2);
+      expect(screen.queryByAltText("presentation-mobile-img")).not.toBeInTheDocument();
 
       await flushRemotes(container);
     });

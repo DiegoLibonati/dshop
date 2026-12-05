@@ -27,12 +27,19 @@ const renderComponent = (brands: Brand[] | null = mockBrands): RenderResult => {
 
 describe("BrandsSection", () => {
   describe("rendering", () => {
-    it("should render a heading for each brand in the context", () => {
+    it("should render each brand in the context as plain text, not as a heading", () => {
       renderComponent();
 
       mockBrands.forEach((brand) => {
-        expect(screen.getByRole("heading", { level: 2, name: brand })).toBeInTheDocument();
+        expect(screen.getByText(brand)).toHaveClass("brands-brand__text");
       });
+      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+    });
+
+    it("should expose the brands id so header links can jump to the section", () => {
+      const { container } = renderComponent();
+
+      expect(container.querySelector<HTMLElement>("section#brands")).toHaveClass("brands");
     });
 
     it("should render one brand article per brand", () => {

@@ -28,6 +28,7 @@ export interface InformationItemClothesProps extends DefaultProps {
   price: number;
   discount: number;
   description?: string;
+  titleAs?: "h1" | "h3";
 }
 
 export interface RateStarsProps extends DefaultProps {

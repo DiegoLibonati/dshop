@@ -73,7 +73,7 @@ describe("HomePage", () => {
       renderPage();
 
       mockBrands.forEach((brand) => {
-        expect(screen.getByRole("heading", { level: 2, name: brand })).toBeInTheDocument();
+        expect(screen.getByText(brand)).toBeInTheDocument();
       });
 
       await flushHome();
@@ -83,13 +83,31 @@ describe("HomePage", () => {
       renderPage();
 
       expect(
-        screen.getByRole("heading", { level: 2, name: lang.en.presentation.title })
+        screen.getByRole("heading", { level: 1, name: lang.en.presentation.title })
       ).toBeInTheDocument();
       expect(
         screen.getByRole("heading", { level: 2, name: lang.en.browseByDressStyle.title })
       ).toBeInTheDocument();
 
       await flushHome();
+    });
+
+    it("should render a single h1 and use h2 only for the section titles", async () => {
+      renderPage();
+
+      await flushHome();
+
+      const h1s = screen.getAllByRole("heading", { level: 1 });
+      const h2s = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+
+      expect(h1s).toHaveLength(1);
+      expect(h1s[0]).toHaveTextContent(lang.en.presentation.title);
+      expect(h2s).toEqual([
+        lang.en.new_arrivals.title,
+        lang.en.top_selling.title,
+        lang.en.browseByDressStyle.title,
+        lang.en.ourHappyCustomers.title,
+      ]);
     });
 
     it("should render an illustration for every dress style", async () => {

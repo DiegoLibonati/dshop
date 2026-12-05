@@ -6,6 +6,7 @@ import type { Clothes, Product } from "shared-core/sdk";
 import type { ProductDetailAppProps } from "@container/types/props";
 import type { SeoProps } from "@container/types/props";
 
+import NotFound from "@container/components/NotFound/NotFound";
 import RemoteMfe from "@container/components/RemoteMfe/RemoteMfe";
 import Seo from "@container/components/Seo/Seo";
 
@@ -26,6 +27,7 @@ const ProductDetailApp = ({ callbacks }: ProductDetailAppProps): JSX.Element => 
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<boolean>(false);
+  const [notFound, setNotFound] = useState<boolean>(false);
 
   const loadModule = useCallback(() => import("product-detail/ProductDetailApp"), []);
   const loadData = useCallback(
@@ -38,7 +40,9 @@ const ProductDetailApp = ({ callbacks }: ProductDetailAppProps): JSX.Element => 
 
         if (isActive()) {
           setClothes(getParseClothes(products));
-          setProduct(getParseProduct(productApi));
+
+          if (productApi) setProduct(getParseProduct(productApi));
+          else setNotFound(true);
         }
       } catch {
         if (isActive()) setError(true);
@@ -64,6 +68,7 @@ const ProductDetailApp = ({ callbacks }: ProductDetailAppProps): JSX.Element => 
 
     setLoading(true);
     setError(false);
+    setNotFound(false);
 
     void loadData(() => !ignore);
 
@@ -71,6 +76,8 @@ const ProductDetailApp = ({ callbacks }: ProductDetailAppProps): JSX.Element => 
       ignore = true;
     };
   }, [loadData]);
+
+  if (notFound) return <NotFound />;
 
   return (
     <Fragment>

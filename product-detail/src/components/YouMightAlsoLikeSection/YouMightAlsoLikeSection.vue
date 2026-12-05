@@ -15,13 +15,16 @@ const callbacks = inject<MfeCallbacks | undefined>("mfeCallbacks", undefined);
 const loadGalleryClothes = (): Promise<SharedComponentModule<GalleryClothesProps>> =>
   import("shared-react/sdk").then((m) => m.GalleryClothesModule);
 
+const getClothesHref = (clothes: Clothes): string => `/product/${clothes.id}`;
+
 const onClothesClick = (clothes: Clothes): void => {
-  callbacks?.onNavigate(`/product/${clothes.id}`);
+  callbacks?.onNavigate(getClothesHref(clothes));
 };
 
 const galleryProps: GalleryClothesProps = {
   title: lang.en.youMightAlsoLike.title,
   clothes: clothesAlsoLike,
+  getClothesHref,
   onClothesClick,
 };
 </script>

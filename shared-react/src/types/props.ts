@@ -19,7 +19,8 @@ export interface ItemClothesProps extends DefaultProps {
   rate: number;
   price: number;
   discount: number;
-  onClick?: React.MouseEventHandler<HTMLDivElement>;
+  href: string;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 }
 
 export interface FooterWithSubscribeNewsletterProps extends DefaultProps {
@@ -42,5 +43,6 @@ export type LoaderScreenProps = DefaultProps;
 export interface GalleryClothesProps extends DefaultProps {
   title: string;
   clothes: Clothes[] | null;
+  getClothesHref: (c: Clothes) => string;
   onClothesClick: (c: Clothes) => void;
 }

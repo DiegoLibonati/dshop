@@ -57,14 +57,30 @@ describe("NewArrivalsSection", () => {
       await screen.findByText(lang.en.new_arrivals.title);
     });
 
-    it("should render a clickable entry for each clothes item", async () => {
+    it("should render each clothes item as a link to its product page", async () => {
       renderComponent();
 
-      expect(await screen.findByRole("button", { name: mockClothes[0]!.name })).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: mockClothes[1]!.name })).toBeInTheDocument();
+      for (const clothes of mockClothes) {
+        expect(await screen.findByRole("link", { name: clothes.name })).toHaveAttribute(
+          "href",
+          `/product/${clothes.id}`
+        );
+      }
       await screen.findByRole("button", {
         name: `${lang.en.new_arrivals.button_view_all}-gallery-button`,
       });
+    });
+  });
+
+  describe("anchor target", () => {
+    it("should expose the new-arrivals id so header links can jump to the section", async () => {
+      const { container } = renderComponent();
+
+      expect(container.querySelector<HTMLElement>("section#new-arrivals")).toHaveClass(
+        "gallery-section",
+        "new-arrivals"
+      );
+      await screen.findByText(lang.en.new_arrivals.title);
     });
   });
 
@@ -88,7 +104,7 @@ describe("NewArrivalsSection", () => {
       const user = userEvent.setup();
       renderComponent();
 
-      await user.click(await screen.findByRole("button", { name: mockClothes[0]!.name }));
+      await user.click(await screen.findByRole("link", { name: mockClothes[0]!.name }));
 
       expect(mockCallbacks.onNavigate).toHaveBeenCalledWith(`/product/${mockClothes[0]!.id}`);
       await screen.findByRole("button", {

@@ -27,10 +27,11 @@ describe("IllustrationWithTitle", () => {
       expect(screen.getByRole("button", { name: "illustration formal" })).toBeInTheDocument();
     });
 
-    it("should render the style type as the heading", () => {
+    it("should render the style type as the title text, not as a heading", () => {
       renderComponent({ type: "gym" });
 
-      expect(screen.getByRole("heading", { level: 2, name: "gym" })).toBeInTheDocument();
+      expect(screen.getByText("gym")).toHaveClass("illustration-with-title__title");
+      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
     });
 
     it.each<[DressStyle, string]>([

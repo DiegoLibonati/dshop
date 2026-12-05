@@ -16,7 +16,7 @@ const IllustrationWithTitle = ({
       aria-label={`illustration ${type}`}
       onClick={onClick}
     >
-      <h2 className="illustration-with-title__title">{type}</h2>
+      <span className="illustration-with-title__title">{type}</span>
 
       {type === "casual" && (
         <img

@@ -55,6 +55,7 @@ const infoProps: InformationItemClothesProps = {
   price: props.price,
   discount: props.discount,
   description: props.description,
+  titleAs: "h1",
 };
 
 const colorProps = (color: Color): ColorCircleProps => ({

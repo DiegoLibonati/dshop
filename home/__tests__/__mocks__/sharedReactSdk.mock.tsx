@@ -5,12 +5,14 @@ interface GalleryClothesStubProps {
   title: string;
   clothes: Clothes[] | null;
   className?: string;
+  getClothesHref: (clothes: Clothes) => string;
   onClothesClick: (clothes: Clothes) => void;
 }
 
 export const GalleryClothes = ({
   title,
   clothes,
+  getClothesHref,
   onClothesClick,
 }: GalleryClothesStubProps): JSX.Element => {
   return (
@@ -18,15 +20,16 @@ export const GalleryClothes = ({
       <h2>{title}</h2>
 
       {(clothes ?? []).map((item) => (
-        <button
+        <a
           key={item.id}
-          type="button"
-          onClick={(): void => {
+          href={getClothesHref(item)}
+          onClick={(e): void => {
+            e.preventDefault();
             onClothesClick(item);
           }}
         >
           {item.name}
-        </button>
+        </a>
       ))}
     </div>
   );

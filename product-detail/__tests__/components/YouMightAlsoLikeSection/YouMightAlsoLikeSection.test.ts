@@ -36,6 +36,31 @@ describe("YouMightAlsoLikeSection", () => {
     });
   });
 
+  describe("links", () => {
+    it("should give the gallery a product page href for every clothes item", async () => {
+      renderComponent();
+
+      await waitFor(() => expect(GalleryClothesModule.mount).toHaveBeenCalled());
+      const galleryProps = GalleryClothesModule.mount.mock.calls[0]![1] as GalleryClothesProps;
+
+      expect(mockClothes.map((clothes) => galleryProps.getClothesHref(clothes))).toEqual(
+        mockClothes.map((clothes) => `/product/${clothes.id}`)
+      );
+    });
+
+    it("should navigate to the same path the card links to", async () => {
+      renderComponent({ mfeCallbacks: mockCallbacks });
+
+      await waitFor(() => expect(GalleryClothesModule.mount).toHaveBeenCalled());
+      const galleryProps = GalleryClothesModule.mount.mock.calls[0]![1] as GalleryClothesProps;
+      galleryProps.onClothesClick(mockClothes[1]!);
+
+      expect(mockCallbacks.onNavigate).toHaveBeenCalledWith(
+        galleryProps.getClothesHref(mockClothes[1]!)
+      );
+    });
+  });
+
   describe("behavior", () => {
     it("should navigate to the product when a clothes item is clicked", async () => {
       renderComponent({ mfeCallbacks: mockCallbacks });

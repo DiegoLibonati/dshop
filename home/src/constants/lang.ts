@@ -10,6 +10,8 @@ export const lang: LangC = {
       international_brands: "International Brands",
       high_quality_products: "High-Quality Products",
       happy_customers: "Happy Customers",
+      image_alt:
+        "Young woman and man posing in black denim jackets over white hoodies, both wearing round glasses",
     },
     new_arrivals: {
       title: "NEW ARRIVALS",

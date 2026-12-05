@@ -8,10 +8,10 @@ const BrandsSection = (): JSX.Element => {
   const { brandsState } = useBrandsContext();
 
   return (
-    <section className="brands">
+    <section id="brands" className="brands">
       {brandsState.brands?.map((brand) => (
         <article key={`brand_${brand}`} className="brands-brand">
-          <h2 className="brands-brand__text">{brand}</h2>
+          <p className="brands-brand__text">{brand}</p>
         </article>
       ))}
     </section>

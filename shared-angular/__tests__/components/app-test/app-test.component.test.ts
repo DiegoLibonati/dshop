@@ -51,7 +51,7 @@ describe("app-test.component", () => {
     it("should render the header with the DShop name", async () => {
       await renderComponent();
 
-      expect(screen.getByRole("heading", { name: "DShop" })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "DShop" })).toHaveAttribute("href", "/");
     });
 
     it("should render the review customer name", async () => {

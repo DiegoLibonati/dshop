@@ -17,16 +17,19 @@ describe("TagSimple", () => {
       expect(container.querySelector<HTMLDivElement>(".tag-simple")).toBeInTheDocument();
     });
 
-    it("should render its children inside a heading", () => {
+    it("should render its children as plain text, not as a heading", () => {
       renderComponent({ children: "Large" });
 
-      expect(screen.getByRole("heading", { name: "Large" })).toBeInTheDocument();
+      expect(screen.getByText("Large")).toHaveClass("tag-simple__text");
+      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
     });
 
-    it("should not render a heading when there are no children", () => {
-      renderComponent();
+    it("should not render the text element when there are no children", () => {
+      const { container } = renderComponent();
 
-      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+      expect(
+        container.querySelector<HTMLParagraphElement>(".tag-simple__text")
+      ).not.toBeInTheDocument();
     });
 
     it("should apply the pointer modifier when onClick is provided", () => {

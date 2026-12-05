@@ -25,10 +25,13 @@ const waitForMfeContentToLoad = async (): Promise<void> => {
 
 describe("FooterWithSubscribeNewsletter", () => {
   describe("rendering", () => {
-    it("should render the title heading", async () => {
+    it("should render the title as plain text, not as a heading", async () => {
       renderComponent({ title: "DShop" });
 
-      expect(screen.getByRole("heading", { name: "DShop" })).toBeInTheDocument();
+      expect(screen.getByText("DShop")).toHaveClass(
+        "footer-with-subscribe-newsletter__content-title"
+      );
+      expect(screen.queryByRole("heading", { name: "DShop" })).not.toBeInTheDocument();
 
       await waitForMfeContentToLoad();
     });

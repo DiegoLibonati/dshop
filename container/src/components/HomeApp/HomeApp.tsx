@@ -13,7 +13,6 @@ import { useLoadable } from "@container/hooks/useLoadable";
 import productService from "@container/services/productService";
 
 import { getParseClothes } from "@container/helpers/getParseClothes";
-import { getRandomBetweenWithDecimals } from "@container/helpers/getRandomBetweenWithDecimals";
 
 import { reviews } from "@container/constants/reviews";
 
@@ -48,11 +47,7 @@ const HomeApp = ({ callbacks }: HomeAppProps): JSX.Element => {
     () => ({
       brands: BRANDS,
       newArrivals: clothes?.slice(0, 10) ?? [],
-      topSellings:
-        clothes?.slice(10, 20).map((c) => ({
-          ...c,
-          discount: getRandomBetweenWithDecimals(10, 30),
-        })) ?? [],
+      topSellings: clothes?.slice(10, 20) ?? [],
       reviews,
     }),
     [clothes]

@@ -44,7 +44,7 @@ const FooterWithSubscribeNewsletter = ({
 
       <div className="footer-with-subscribe-newsletter__content">
         <div className="footer-with-subscribe-newsletter__content-header">
-          <h2 className="footer-with-subscribe-newsletter__content-title">{title}</h2>
+          <p className="footer-with-subscribe-newsletter__content-title">{title}</p>
           <p className="footer-with-subscribe-newsletter__content-description">{description}</p>
 
           {(instagram ?? facebook ?? twitter) && (

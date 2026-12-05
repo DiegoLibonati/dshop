@@ -42,7 +42,7 @@ const CounterWithActions = ({
         &minus;
       </button>
 
-      <h2 className="counter-with-actions__count">{count}</h2>
+      <p className="counter-with-actions__count">{count}</p>
 
       <button
         className="counter-with-actions__action"

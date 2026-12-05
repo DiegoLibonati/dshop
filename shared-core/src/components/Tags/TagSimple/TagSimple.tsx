@@ -9,7 +9,7 @@ const TagSimple = ({ className, children, onClick }: TagSimpleProps): JSX.Elemen
       className={`tag-simple ${onClick && "tag-simple--pointer"} ${className}`}
       onClick={onClick}
     >
-      {children && <h2 className="tag-simple__text">{children}</h2>}
+      {children && <p className="tag-simple__text">{children}</p>}
     </div>
   );
 };

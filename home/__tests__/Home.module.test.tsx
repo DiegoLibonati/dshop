@@ -70,7 +70,7 @@ describe("Home.module", () => {
     it("should provide the callbacks so the gallery can navigate", async () => {
       await mountApp(buildOptions());
 
-      const items = await screen.findAllByRole("button", { name: mockClothes[0]!.name });
+      const items = await screen.findAllByRole("link", { name: mockClothes[0]!.name });
       const user = userEvent.setup();
       await user.click(items[0]!);
 

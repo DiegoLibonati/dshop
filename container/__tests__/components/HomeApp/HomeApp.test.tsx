@@ -10,6 +10,8 @@ import { LoadingProvider } from "@container/contexts/LoadingContext/LoadingProvi
 
 import productService from "@container/services/productService";
 
+import { getParseClothes } from "@container/helpers/getParseClothes";
+
 import { reviews } from "@container/constants/reviews";
 
 import { mockCallbacks } from "@tests/__mocks__/callbacks.mock";
@@ -75,6 +77,18 @@ describe("HomeApp", () => {
         })
       );
       expect(lastCall.mountData?.topSellings).toHaveLength(10);
+    });
+
+    it("should pass the api rating and discount through unchanged for every gallery", async () => {
+      mockGetAll.mockResolvedValue(mockApiProducts);
+
+      await renderComponent();
+
+      const lastCall = mockRemoteMfe.mock.calls.at(-1)?.[0] as RemoteMfeProps;
+      const parsed = getParseClothes(mockApiProducts);
+
+      expect(lastCall.mountData?.newArrivals).toEqual(parsed.slice(0, 10));
+      expect(lastCall.mountData?.topSellings).toEqual(parsed.slice(10, 20));
     });
   });
 

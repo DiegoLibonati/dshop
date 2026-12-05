@@ -47,6 +47,15 @@ class HeaderComponent {
   public loadFormSearch = (): Promise<SharedComponentModule<FormSearchProps>> =>
     import("shared-core/sdk").then((m) => m.FormSearchModule);
 
+  handleClickTitle(e: MouseEvent): void {
+    const isModifiedClick = e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+
+    if (isModifiedClick) return;
+
+    e.preventDefault();
+    this.onClickTitle(e);
+  }
+
   onDefaultClickMenu(e: MouseEvent): void {
     console.log("Executed in shared_angular - ClickMenu: ", this.componentName, e);
   }

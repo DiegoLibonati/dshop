@@ -66,6 +66,17 @@ describe("ProductInformationArticle", () => {
       );
     });
 
+    it("should render the product name as the page h1", async () => {
+      renderComponent();
+
+      await waitFor(() => expect(InformationItemClothesModule.mount).toHaveBeenCalled());
+      expect(InformationItemClothesModule.mount).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({ titleAs: "h1" }),
+        expect.anything()
+      );
+    });
+
     it("should mount a color circle for each color", async () => {
       renderComponent();
 

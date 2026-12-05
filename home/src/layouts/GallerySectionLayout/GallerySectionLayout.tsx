@@ -10,13 +10,14 @@ import "@home/layouts/GallerySectionLayout/GallerySectionLayout.css";
 const ButtonWhite = lazy(() => import("shared-core/sdk").then((m) => ({ default: m.ButtonWhite })));
 
 const GallerySectionLayout = ({
+  id,
   btnText,
   children,
   className,
   onClick,
 }: GallerySectionLayoutProps): JSX.Element => {
   return (
-    <section className={`gallery-section ${className}`}>
+    <section id={id} className={`gallery-section ${className}`}>
       {children}
 
       <SharedMfe

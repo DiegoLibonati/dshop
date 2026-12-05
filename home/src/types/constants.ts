@@ -15,6 +15,7 @@ export interface LangPresentation {
   international_brands: string;
   high_quality_products: string;
   happy_customers: string;
+  image_alt: string;
 }
 
 export interface LangNewArrivals {

@@ -9,7 +9,7 @@ import {
   mockApiProducts,
 } from "@tests/__mocks__/products.mock";
 
-const PRODUCT_FIELDS = "title,price,description,category,images";
+const PRODUCT_FIELDS = "title,price,description,category,images,rating,discountPercentage,reviews";
 
 describe("productService", () => {
   describe("getAll", () => {
@@ -72,14 +72,24 @@ describe("productService", () => {
       expect(result).toEqual(mockApiProduct);
     });
 
-    it("should throw with the status when the response is not ok", async () => {
+    it("should resolve to null when the product does not exist", async () => {
       mockMswServer.use(
         http.get("/api/v1/products/:id", () => {
-          return new HttpResponse(null, { status: 404 });
+          return HttpResponse.json({ message: "Product with id '999' not found" }, { status: 404 });
         })
       );
 
-      await expect(productService.getById(1)).rejects.toThrow("HTTP error! status: 404");
+      await expect(productService.getById(999)).resolves.toBeNull();
+    });
+
+    it("should throw with the status when the response fails for another reason", async () => {
+      mockMswServer.use(
+        http.get("/api/v1/products/:id", () => {
+          return new HttpResponse(null, { status: 500 });
+        })
+      );
+
+      await expect(productService.getById(1)).rejects.toThrow("HTTP error! status: 500");
     });
   });
 });

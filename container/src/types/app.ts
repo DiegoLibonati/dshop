@@ -1,6 +1,7 @@
 export interface HeaderOption {
   id: HeaderOptionId;
   name: string;
+  href?: string;
   isMenu?: boolean;
   open?: boolean;
 }
@@ -23,6 +24,17 @@ export interface ProductAPI {
   description: string;
   category: string;
   images: string[];
+  rating: number;
+  discountPercentage: number;
+  reviews: ProductReviewAPI[];
+}
+
+export interface ProductReviewAPI {
+  rating: number;
+  comment: string;
+  date: string;
+  reviewerName: string;
+  reviewerEmail: string;
 }
 
 export interface ProductListAPI {

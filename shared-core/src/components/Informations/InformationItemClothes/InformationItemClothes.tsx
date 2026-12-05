@@ -15,6 +15,7 @@ const InformationItemClothes = ({
   price,
   discount,
   description,
+  titleAs: TitleTag = "h3",
   language,
   className,
 }: InformationItemClothesProps): JSX.Element => {
@@ -24,9 +25,9 @@ const InformationItemClothes = ({
 
   return (
     <div className={`information-item-clothes ${className}`}>
-      <h2 className="information-item-clothes__title" title={name}>
+      <TitleTag className="information-item-clothes__title" title={name}>
         {name}
-      </h2>
+      </TitleTag>
       <div className="information-item-clothes__rating">
         <RateStars
           max={maxStars}
@@ -43,11 +44,11 @@ const InformationItemClothes = ({
       </div>
 
       <div className="information-item-clothes__price">
-        <h3 className="information-item-clothes__price-final">${finalPrice}</h3>
+        <p className="information-item-clothes__price-final">${finalPrice}</p>
 
         {discount !== 0 && (
           <Fragment>
-            <h3 className="information-item-clothes__price-current">${price}</h3>
+            <p className="information-item-clothes__price-current">${price}</p>
             <div className="information-item-clothes__price-wrapper-discount">
               <p className="information-item-clothes__price-discount">-{discount}%</p>
             </div>

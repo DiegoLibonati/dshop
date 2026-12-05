@@ -82,12 +82,53 @@ describe("ProductDetailApp", () => {
 
       expect(lastCall.mountData?.clothesAlsoLike).toHaveLength(mockApiProducts.length);
     });
+
+    it("should not mark an existing product as noindex", async () => {
+      mockGetAll.mockResolvedValue(mockApiProducts);
+      mockGetById.mockResolvedValue(mockApiProduct);
+
+      await renderComponent("5");
+
+      expect(document.head.querySelector<HTMLMetaElement>('meta[name="robots"]')).toBeNull();
+    });
+  });
+
+  describe("missing product", () => {
+    it("should render the not found page when the api has no product for the id", async () => {
+      mockGetAll.mockResolvedValue(mockApiProducts);
+      mockGetById.mockResolvedValue(null);
+
+      await renderComponent("999");
+
+      expect(
+        screen.getByRole("heading", { level: 1, name: "This page does not exist" })
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+      expect(mockRemoteMfe).not.toHaveBeenCalled();
+    });
+
+    it("should add a robots noindex meta while the not found page is shown", async () => {
+      mockGetAll.mockResolvedValue(mockApiProducts);
+      mockGetById.mockResolvedValue(null);
+
+      const { unmount } = await renderComponent("999");
+
+      const robots = document.head.querySelectorAll<HTMLMetaElement>('meta[name="robots"]');
+
+      expect(robots).toHaveLength(1);
+      expect(robots[0]!.content.split(",").map((value) => value.trim())).toContain("noindex");
+      expect(document.title).toBe("Page not found — DShop");
+
+      unmount();
+
+      expect(document.head.querySelector<HTMLMetaElement>('meta[name="robots"]')).toBeNull();
+    });
   });
 
   describe("error handling", () => {
     it("should render the error state and not mount the remote when the request fails", async () => {
       mockGetAll.mockResolvedValue(mockApiProducts);
-      mockGetById.mockRejectedValue(new Error("not found"));
+      mockGetById.mockRejectedValue(new Error("HTTP error! status: 500"));
 
       await renderComponent();
 

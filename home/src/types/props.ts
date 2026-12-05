@@ -26,6 +26,7 @@ export interface HomePageProps {
 }
 
 export interface GallerySectionLayoutProps extends DefaultProps {
+  id?: string;
   btnText: string;
   onClick: React.MouseEventHandler<HTMLButtonElement>;
 }

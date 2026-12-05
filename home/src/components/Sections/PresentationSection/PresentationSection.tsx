@@ -21,7 +21,7 @@ const PresentationSection = (): JSX.Element => {
   return (
     <section className="presentation">
       <article className="presentation-information">
-        <h2 className="presentation-information__title">{lang.en.presentation.title}</h2>
+        <h1 className="presentation-information__title">{lang.en.presentation.title}</h1>
         <p className="presentation-information__description">{lang.en.presentation.description}</p>
         <SharedMfe
           component={ButtonBlack}
@@ -63,7 +63,7 @@ const PresentationSection = (): JSX.Element => {
       <article className="presentation-illustration presentation-illustration--mobile">
         <img
           src={assets.images.PresentationMobilePng}
-          alt={"presentation-mobile-img"}
+          alt={lang.en.presentation.image_alt}
           className="presentation-illustration__img"
         ></img>
 
@@ -94,7 +94,7 @@ const PresentationSection = (): JSX.Element => {
       <article className="presentation-illustration presentation-illustration--desktop">
         <img
           src={assets.images.PresentationDesktopPng}
-          alt={"presentation-mobile-img"}
+          alt={lang.en.presentation.image_alt}
           className="presentation-illustration__img"
         ></img>
 

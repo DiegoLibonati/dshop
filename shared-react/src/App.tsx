@@ -23,6 +23,7 @@ const App = (): JSX.Element => {
           rate={4}
           price={120}
           discount={10}
+          href="/product/1"
         ></ItemClothes>
       </div>
 
@@ -67,6 +68,7 @@ const App = (): JSX.Element => {
         <GalleryClothes
           title="YOU MIGHT ALSO LIKE"
           clothes={CLOTHES_1}
+          getClothesHref={(c) => `/product/${c.id}`}
           onClothesClick={(c) => {
             console.log(c);
           }}

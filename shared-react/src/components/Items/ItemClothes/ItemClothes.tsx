@@ -20,11 +20,25 @@ const ItemClothes = ({
   discount,
   price,
   rate,
+  href,
   language = "en",
   onClick,
 }: ItemClothesProps): JSX.Element => {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>): void => {
+    const isModifiedClick = e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+
+    if (!onClick || isModifiedClick) return;
+
+    e.preventDefault();
+    onClick(e);
+  };
+
   return (
-    <div className={`item-clothes ${onClick && "item-clothes--pointer"}`} onClick={onClick}>
+    <a
+      href={href}
+      className={`item-clothes ${onClick && "item-clothes--pointer"}`}
+      onClick={handleClick}
+    >
       <SharedMfe
         component={ImageWithBackgroundColor}
         componentProps={{
@@ -50,7 +64,7 @@ const ItemClothes = ({
         }}
         loadingClass="item-clothes__information-loader"
       />
-    </div>
+    </a>
   );
 };
 

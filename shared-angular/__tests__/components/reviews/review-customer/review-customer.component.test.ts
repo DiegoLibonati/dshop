@@ -51,10 +51,10 @@ const getContainer = (fixture: ComponentFixture<ReviewCustomerComponent>): HTMLD
 
 describe("review-customer.component", () => {
   describe("rendering", () => {
-    it("should render the customer name as a heading", async () => {
+    it("should render the customer name as a level 3 heading", async () => {
       await renderComponent({ name: "Sarah M." });
 
-      expect(screen.getByRole("heading", { name: "Sarah M." })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { level: 3, name: "Sarah M." })).toBeInTheDocument();
     });
 
     it("should render the review description", async () => {

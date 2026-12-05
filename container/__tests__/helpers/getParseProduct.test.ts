@@ -1,14 +1,14 @@
 import { getParseProduct } from "@container/helpers/getParseProduct";
 
-import { reviews } from "@container/constants/reviews";
-
-import { mockApiProduct } from "@tests/__mocks__/products.mock";
+import {
+  mockApiProduct,
+  mockApiProductWithoutReviews,
+  mockApiReviews,
+} from "@tests/__mocks__/products.mock";
 
 describe("getParseProduct", () => {
   describe("mapping", () => {
     it("should map the core fields from the api product", () => {
-      jest.spyOn(Math, "random").mockReturnValue(0);
-
       const product = getParseProduct(mockApiProduct);
 
       expect(product.id).toBe(String(mockApiProduct.id));
@@ -29,12 +29,6 @@ describe("getParseProduct", () => {
       );
     });
 
-    it("should attach the static reviews collection", () => {
-      const product = getParseProduct(mockApiProduct);
-
-      expect(product.reviews).toBe(reviews);
-    });
-
     it("should provide the fixed color and size catalogs", () => {
       const product = getParseProduct(mockApiProduct);
 
@@ -48,14 +42,46 @@ describe("getParseProduct", () => {
     });
   });
 
-  describe("randomized fields", () => {
-    it("should keep discount and rate within their configured ranges", () => {
+  describe("api rating, discount and reviews", () => {
+    it("should take the rate from the api rating", () => {
+      expect(getParseProduct(mockApiProduct).rate).toBe(mockApiProduct.rating);
+    });
+
+    it("should take the discount from the api discount percentage", () => {
+      expect(getParseProduct(mockApiProduct).discount).toBe(mockApiProduct.discountPercentage);
+    });
+
+    it("should adapt every api review to the shared review shape", () => {
       const product = getParseProduct(mockApiProduct);
 
-      expect(product.discount).toBeGreaterThanOrEqual(10);
-      expect(product.discount).toBeLessThanOrEqual(30);
-      expect(product.rate).toBeGreaterThanOrEqual(1);
-      expect(product.rate).toBeLessThanOrEqual(5);
+      expect(product.reviews).toEqual([
+        {
+          id: `rev-${mockApiProduct.id}-0`,
+          name: mockApiReviews[0]!.reviewerName,
+          description: mockApiReviews[0]!.comment,
+          value: mockApiReviews[0]!.rating,
+        },
+        {
+          id: `rev-${mockApiProduct.id}-1`,
+          name: mockApiReviews[1]!.reviewerName,
+          description: mockApiReviews[1]!.comment,
+          value: mockApiReviews[1]!.rating,
+        },
+      ]);
+    });
+
+    it("should not expose the reviewer email", () => {
+      const product = getParseProduct(mockApiProduct);
+
+      expect(JSON.stringify(product.reviews)).not.toContain(mockApiReviews[0]!.reviewerEmail);
+    });
+
+    it("should return an empty reviews list when the product has no reviews", () => {
+      expect(getParseProduct(mockApiProductWithoutReviews).reviews).toEqual([]);
+    });
+
+    it("should return the same product every time it parses the same api product", () => {
+      expect(getParseProduct(mockApiProduct)).toEqual(getParseProduct(mockApiProduct));
     });
   });
 });

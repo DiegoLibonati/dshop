@@ -14,6 +14,7 @@ const GalleryClothes = ({
   title,
   clothes,
   className,
+  getClothesHref,
   onClothesClick,
 }: GalleryClothesProps): JSX.Element => {
   const items = clothes ?? [];
@@ -35,6 +36,7 @@ const GalleryClothes = ({
                 name={c.name}
                 price={c.price}
                 rate={c.rate}
+                href={getClothesHref(c)}
                 onClick={() => {
                   onClothesClick(c);
                 }}
@@ -54,6 +56,7 @@ const GalleryClothes = ({
             name={c.name}
             price={c.price}
             rate={c.rate}
+            href={getClothesHref(c)}
             onClick={() => {
               onClothesClick(c);
             }}

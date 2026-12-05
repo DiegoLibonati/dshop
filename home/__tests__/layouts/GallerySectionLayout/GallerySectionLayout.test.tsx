@@ -41,6 +41,23 @@ describe("GallerySectionLayout", () => {
       await screen.findByRole("button", { name: "View All-gallery-button" });
     });
 
+    it("should set the provided id on the section", async () => {
+      const { container } = renderComponent({ id: "new-arrivals" });
+
+      expect(container.querySelector<HTMLElement>(".gallery-section")).toHaveAttribute(
+        "id",
+        "new-arrivals"
+      );
+      await screen.findByRole("button", { name: "View All-gallery-button" });
+    });
+
+    it("should not set an id on the section when none is provided", async () => {
+      const { container } = renderComponent();
+
+      expect(container.querySelector<HTMLElement>(".gallery-section")).not.toHaveAttribute("id");
+      await screen.findByRole("button", { name: "View All-gallery-button" });
+    });
+
     it("should render the action button labelled from the button text", async () => {
       renderComponent({ btnText: "See more" });
 

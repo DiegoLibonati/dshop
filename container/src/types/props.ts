@@ -50,9 +50,10 @@ export type LayoutPrincipalProps = DefaultProps;
 
 export interface HeaderOptionProps extends DefaultProps {
   name: string;
+  href?: string | undefined;
   open: boolean;
   isMenu: boolean;
-  onClick: React.MouseEventHandler<HTMLButtonElement>;
+  onClick: React.MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
 }
 
 export interface FooterSectionProps extends DefaultProps {

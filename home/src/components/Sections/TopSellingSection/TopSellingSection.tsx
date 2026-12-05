@@ -26,8 +26,10 @@ const TopSellingSection = (): JSX.Element => {
     alert("Not configured.");
   };
 
+  const getClothesHref = (clothes: Clothes): string => `/product/${clothes.id}`;
+
   const handleClickItem = (clothes: Clothes): void => {
-    inherited?.callbacks.onNavigate(`/product/${clothes.id}`);
+    inherited?.callbacks.onNavigate(getClothesHref(clothes));
   };
 
   return (
@@ -42,6 +44,7 @@ const TopSellingSection = (): JSX.Element => {
         componentProps={{
           title: lang.en.top_selling.title,
           clothes: topSellingsState.clothes,
+          getClothesHref,
           onClothesClick: handleClickItem,
         }}
         wrapperClass="top-sellings__gallery-clothes"

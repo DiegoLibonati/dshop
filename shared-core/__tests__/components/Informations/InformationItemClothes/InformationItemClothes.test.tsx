@@ -19,10 +19,26 @@ const renderComponent = (props: Partial<InformationItemClothesProps> = {}): Rend
 
 describe("InformationItemClothes", () => {
   describe("rendering", () => {
-    it("should render the name as a heading", () => {
+    it("should render the name as a level 3 heading by default", () => {
       renderComponent({ name: "Blue Denim Jacket" });
 
-      expect(screen.getByRole("heading", { name: "Blue Denim Jacket" })).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { level: 3, name: "Blue Denim Jacket" })
+      ).toBeInTheDocument();
+    });
+
+    it("should render the name with the heading tag given in titleAs", () => {
+      renderComponent({ name: "Blue Denim Jacket", titleAs: "h1" });
+
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Blue Denim Jacket" })
+      ).toBeInTheDocument();
+    });
+
+    it("should render the name as the only heading", () => {
+      renderComponent({ name: "Blue Denim Jacket", price: 200, discount: 10 });
+
+      expect(screen.getAllByRole("heading")).toHaveLength(1);
     });
 
     it("should render the rate over the maximum stars", () => {
@@ -51,6 +67,13 @@ describe("InformationItemClothes", () => {
       renderComponent({ price: 200, discount: 10 });
 
       expect(screen.getByText("$180")).toBeInTheDocument();
+    });
+
+    it("should render the prices as paragraphs, not headings", () => {
+      renderComponent({ price: 200, discount: 10 });
+
+      expect(screen.getByText("$180").tagName).toBe("P");
+      expect(screen.getByText("$200").tagName).toBe("P");
     });
 
     it("should render the original price and the discount when there is a discount", () => {

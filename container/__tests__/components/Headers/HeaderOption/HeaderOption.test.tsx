@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import type { RenderResult } from "@testing-library/react";
@@ -90,6 +90,36 @@ describe("HeaderOption", () => {
         "d",
         "M6 15L12 9L18 15"
       );
+    });
+  });
+
+  describe("link variant", () => {
+    it("should render a link to the href instead of a button when an href is given", () => {
+      renderComponent({ name: "New Arrivals", href: "/#new-arrivals" });
+
+      expect(screen.getByRole("link", { name: "New Arrivals" })).toHaveAttribute(
+        "href",
+        "/#new-arrivals"
+      );
+      expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+
+    it("should apply the option classes to the link", () => {
+      renderComponent({ name: "Brands", href: "/#brands", className: "menu-header__option" });
+
+      const link = screen.getByRole("link", { name: "Brands" });
+
+      expect(link).toHaveClass("header-option");
+      expect(link).toHaveClass("menu-header__option");
+    });
+
+    it("should call onClick without cancelling the navigation when the link is clicked", () => {
+      renderComponent({ name: "Brands", href: "/#brands" });
+
+      const notCancelled = fireEvent.click(screen.getByRole("link", { name: "Brands" }));
+
+      expect(notCancelled).toBe(true);
+      expect(mockOnClick).toHaveBeenCalledTimes(1);
     });
   });
 

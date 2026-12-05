@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import type { RenderResult } from "@testing-library/react";
@@ -13,6 +13,7 @@ const renderComponent = (props: Partial<ItemClothesProps> = {}): RenderResult =>
     rate: 4.5,
     price: 120,
     discount: 10,
+    href: "/product/7",
     ...props,
   };
 
@@ -25,14 +26,41 @@ const waitForMfeContentToLoad = async (): Promise<void> => {
   });
 };
 
+const getItem = (container: HTMLElement): HTMLAnchorElement =>
+  container.querySelector<HTMLAnchorElement>(".item-clothes")!;
+
+const clickAndGetDefaultPrevented = (element: HTMLElement, init: MouseEventInit = {}): boolean => {
+  let defaultPrevented = false;
+
+  const recordAndStopNavigation = (e: Event): void => {
+    defaultPrevented = e.defaultPrevented;
+    e.preventDefault();
+  };
+
+  window.addEventListener("click", recordAndStopNavigation);
+  fireEvent.click(element, init);
+  window.removeEventListener("click", recordAndStopNavigation);
+
+  return defaultPrevented;
+};
+
 describe("ItemClothes", () => {
   describe("rendering", () => {
+    it("should render the item as a link to the given href", async () => {
+      const { container } = renderComponent({ href: "/product/42" });
+
+      const item = getItem(container);
+
+      expect(item.tagName).toBe("A");
+      expect(item).toHaveAttribute("href", "/product/42");
+
+      await waitForMfeContentToLoad();
+    });
+
     it("should apply the pointer modifier class when onClick is provided", async () => {
       const { container } = renderComponent({ onClick: jest.fn() });
 
-      expect(container.querySelector<HTMLDivElement>(".item-clothes")).toHaveClass(
-        "item-clothes--pointer"
-      );
+      expect(getItem(container)).toHaveClass("item-clothes--pointer");
 
       await waitForMfeContentToLoad();
     });
@@ -40,9 +68,7 @@ describe("ItemClothes", () => {
     it("should not apply the pointer modifier class when onClick is omitted", async () => {
       const { container } = renderComponent();
 
-      expect(container.querySelector<HTMLDivElement>(".item-clothes")).not.toHaveClass(
-        "item-clothes--pointer"
-      );
+      expect(getItem(container)).not.toHaveClass("item-clothes--pointer");
 
       await waitForMfeContentToLoad();
     });
@@ -57,10 +83,12 @@ describe("ItemClothes", () => {
       await waitForMfeContentToLoad();
     });
 
-    it("should render the clothes information with the name", async () => {
+    it("should render the clothes name as a level 3 heading", async () => {
       renderComponent({ name: "Blue Denim Jacket" });
 
-      expect(await screen.findByRole("heading", { name: "Blue Denim Jacket" })).toBeInTheDocument();
+      expect(
+        await screen.findByRole("heading", { level: 3, name: "Blue Denim Jacket" })
+      ).toBeInTheDocument();
 
       await waitForMfeContentToLoad();
     });
@@ -72,10 +100,52 @@ describe("ItemClothes", () => {
       const mockOnClick = jest.fn();
       const { container } = renderComponent({ onClick: mockOnClick });
 
-      const item = container.querySelector<HTMLDivElement>(".item-clothes");
-      await user.click(item!);
+      await user.click(getItem(container));
 
       expect(mockOnClick).toHaveBeenCalledTimes(1);
+
+      await waitForMfeContentToLoad();
+    });
+
+    it("should prevent the default navigation on a plain left click", async () => {
+      const mockOnClick = jest.fn();
+      const { container } = renderComponent({ onClick: mockOnClick });
+
+      const defaultPrevented = clickAndGetDefaultPrevented(getItem(container));
+
+      expect(defaultPrevented).toBe(true);
+      expect(mockOnClick).toHaveBeenCalledTimes(1);
+
+      await waitForMfeContentToLoad();
+    });
+
+    it.each<[string, MouseEventInit]>([
+      ["ctrl", { ctrlKey: true }],
+      ["meta (cmd)", { metaKey: true }],
+      ["shift", { shiftKey: true }],
+      ["alt", { altKey: true }],
+      ["middle button", { button: 1 }],
+    ])(
+      "should keep the native link behavior on a %s click",
+      async (_name, init: MouseEventInit) => {
+        const mockOnClick = jest.fn();
+        const { container } = renderComponent({ onClick: mockOnClick });
+
+        const defaultPrevented = clickAndGetDefaultPrevented(getItem(container), init);
+
+        expect(defaultPrevented).toBe(false);
+        expect(mockOnClick).not.toHaveBeenCalled();
+
+        await waitForMfeContentToLoad();
+      }
+    );
+
+    it("should keep the native link behavior when onClick is omitted", async () => {
+      const { container } = renderComponent();
+
+      const defaultPrevented = clickAndGetDefaultPrevented(getItem(container));
+
+      expect(defaultPrevented).toBe(false);
 
       await waitForMfeContentToLoad();
     });

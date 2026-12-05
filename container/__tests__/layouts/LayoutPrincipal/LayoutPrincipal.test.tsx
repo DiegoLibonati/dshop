@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router";
 
 import type { JSX, ReactNode } from "react";
@@ -77,6 +77,29 @@ describe("LayoutPrincipal", () => {
       ).toBeInTheDocument();
     });
 
+    it("should render the section-backed menu options as links to their home section", async () => {
+      await renderLayout();
+
+      expect(
+        screen.getByRole("link", { name: lang.en.header.options.newArrivals })
+      ).toHaveAttribute("href", "/#new-arrivals");
+      expect(screen.getByRole("link", { name: lang.en.header.options.brands })).toHaveAttribute(
+        "href",
+        "/#brands"
+      );
+    });
+
+    it("should keep the menu options without a section as buttons", async () => {
+      await renderLayout();
+
+      expect(
+        screen.getByRole("button", { name: `header ${lang.en.header.options.shop}` })
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: `header ${lang.en.header.options.onSale}` })
+      ).toBeInTheDocument();
+    });
+
     it("should render the footer sections", async () => {
       await renderLayout();
 
@@ -110,6 +133,34 @@ describe("LayoutPrincipal", () => {
         expect.any(HTMLElement),
         expect.objectContaining({ className: "notification-bar--hidden" })
       );
+    });
+  });
+
+  describe("menu", () => {
+    it("should close the menu when a section link is clicked", async () => {
+      const { container } = await renderLayout();
+
+      const headerProps = HeaderModule.mount.mock.calls.at(-1)?.[1] as {
+        onClickMenu: (e: MouseEvent) => void;
+      };
+
+      act(() => {
+        headerProps.onClickMenu(new MouseEvent("click"));
+      });
+
+      await waitFor(() => {
+        expect(container.querySelector<HTMLDivElement>(".menu-header")).toHaveClass(
+          "menu-header--open"
+        );
+      });
+
+      fireEvent.click(screen.getByRole("link", { name: lang.en.header.options.brands }));
+
+      await waitFor(() => {
+        expect(container.querySelector<HTMLDivElement>(".menu-header")).not.toHaveClass(
+          "menu-header--open"
+        );
+      });
     });
   });
 

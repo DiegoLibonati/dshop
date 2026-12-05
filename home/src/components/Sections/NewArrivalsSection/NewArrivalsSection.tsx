@@ -26,12 +26,15 @@ const NewArrivalsSection = (): JSX.Element => {
     alert("Not configured.");
   };
 
+  const getClothesHref = (clothes: Clothes): string => `/product/${clothes.id}`;
+
   const handleClickItem = (clothes: Clothes): void => {
-    inherited?.callbacks.onNavigate(`/product/${clothes.id}`);
+    inherited?.callbacks.onNavigate(getClothesHref(clothes));
   };
 
   return (
     <GallerySectionLayout
+      id="new-arrivals"
       btnText={lang.en.new_arrivals.button_view_all}
       onClick={handleClickViewAll}
       className="new-arrivals"
@@ -42,6 +45,7 @@ const NewArrivalsSection = (): JSX.Element => {
         componentProps={{
           title: lang.en.new_arrivals.title,
           clothes: newArrivalsState.clothes,
+          getClothesHref,
           onClothesClick: handleClickItem,
         }}
         wrapperClass="new-arrivals__gallery-clothes"

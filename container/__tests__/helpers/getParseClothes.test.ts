@@ -10,27 +10,22 @@ describe("getParseClothes", () => {
       expect(clothes).toHaveLength(2);
     });
 
-    it("should map the core fields from the api product", () => {
-      jest.spyOn(Math, "random").mockReturnValue(0);
-
+    it("should map the fields from the api product, including its rating and discount", () => {
       const [clothes] = getParseClothes([mockApiProduct]);
 
       expect(clothes).toEqual({
         id: String(mockApiProduct.id),
-        discount: 0,
+        discount: mockApiProduct.discountPercentage,
         name: mockApiProduct.title,
         price: mockApiProduct.price,
-        rate: 1,
+        rate: mockApiProduct.rating,
         src: mockApiProduct.images[0],
         description: mockApiProduct.description,
       });
     });
 
-    it("should keep the rate within the one-to-five range", () => {
-      const [clothes] = getParseClothes([mockApiProduct]);
-
-      expect(clothes!.rate).toBeGreaterThanOrEqual(1);
-      expect(clothes!.rate).toBeLessThanOrEqual(5);
+    it("should return the same clothes every time it parses the same api products", () => {
+      expect(getParseClothes([mockApiProduct])).toEqual(getParseClothes([mockApiProduct]));
     });
   });
 

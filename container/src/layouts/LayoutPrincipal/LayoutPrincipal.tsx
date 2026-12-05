@@ -81,9 +81,10 @@ const LayoutPrincipal = ({ children }: LayoutPrincipalProps): JSX.Element => {
             <HeaderOption
               key={`menu-header-option-${ho.id}`}
               name={ho.name}
+              href={ho.href}
               isMenu={ho.isMenu ?? false}
               open={ho.open ?? false}
-              onClick={handleClickHeaderOption}
+              onClick={ho.href ? handleClickMenuClose : handleClickHeaderOption}
               className="menu-header__option"
             />
           ))}

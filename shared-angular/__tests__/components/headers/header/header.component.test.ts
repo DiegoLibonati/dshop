@@ -18,6 +18,21 @@ interface RenderResult {
 
 jest.mock("shared-core/sdk", () => mockSharedCoreSdk);
 
+const clickAndGetDefaultPrevented = (element: HTMLElement, init: MouseEventInit = {}): boolean => {
+  let defaultPrevented = false;
+
+  const recordAndStopNavigation = (e: Event): void => {
+    defaultPrevented = e.defaultPrevented;
+    e.preventDefault();
+  };
+
+  window.addEventListener("click", recordAndStopNavigation);
+  fireEvent.click(element, init);
+  window.removeEventListener("click", recordAndStopNavigation);
+
+  return defaultPrevented;
+};
+
 const renderComponent = async (inputs: Partial<HeaderProps> = {}): Promise<RenderResult> => {
   await TestBed.configureTestingModule({
     imports: [HeaderComponent],
@@ -45,10 +60,16 @@ describe("header.component", () => {
       expect(screen.getByRole("banner")).toBeInTheDocument();
     });
 
-    it("should render the provided name as the logo title", async () => {
+    it("should render the provided name as a logo link to the home page", async () => {
       await renderComponent({ name: "DShop" });
 
-      expect(screen.getByRole("heading", { name: "DShop" })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "DShop" })).toHaveAttribute("href", "/");
+    });
+
+    it("should not render the logo as a heading", async () => {
+      await renderComponent({ name: "DShop" });
+
+      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
     });
 
     it("should apply the provided className to the header", async () => {
@@ -82,13 +103,35 @@ describe("header.component", () => {
       expect(mockOnClickMenu).toHaveBeenCalledTimes(1);
     });
 
-    it("should call onClickTitle when the logo title is clicked", async () => {
+    it("should call onClickTitle and prevent the default navigation on a plain logo click", async () => {
       const mockOnClickTitle = jest.fn();
       await renderComponent({ name: "DShop", onClickTitle: mockOnClickTitle });
 
-      fireEvent.click(screen.getByRole("heading", { name: "DShop" }));
+      const defaultPrevented = clickAndGetDefaultPrevented(
+        screen.getByRole("link", { name: "DShop" })
+      );
 
+      expect(defaultPrevented).toBe(true);
       expect(mockOnClickTitle).toHaveBeenCalledTimes(1);
+    });
+
+    it.each<[string, MouseEventInit]>([
+      ["ctrl", { ctrlKey: true }],
+      ["meta (cmd)", { metaKey: true }],
+      ["shift", { shiftKey: true }],
+      ["alt", { altKey: true }],
+      ["middle button", { button: 1 }],
+    ])("should keep the native link behavior on a %s logo click", async (_name, init) => {
+      const mockOnClickTitle = jest.fn();
+      await renderComponent({ name: "DShop", onClickTitle: mockOnClickTitle });
+
+      const defaultPrevented = clickAndGetDefaultPrevented(
+        screen.getByRole("link", { name: "DShop" }),
+        init
+      );
+
+      expect(defaultPrevented).toBe(false);
+      expect(mockOnClickTitle).not.toHaveBeenCalled();
     });
 
     it("should call onClickSearch when the search button is clicked", async () => {

@@ -20,7 +20,13 @@ describe("CounterWithActions", () => {
     it("should render with an initial count of 1", () => {
       renderComponent();
 
-      expect(screen.getByRole("heading", { name: "1" })).toBeInTheDocument();
+      expect(screen.getByText("1")).toBeInTheDocument();
+    });
+
+    it("should not render the count as a heading", () => {
+      renderComponent();
+
+      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
     });
 
     it("should render the minus and plus action buttons", () => {
@@ -54,7 +60,7 @@ describe("CounterWithActions", () => {
 
       await user.click(screen.getByRole("button", { name: "action plus" }));
 
-      expect(screen.getByRole("heading", { name: "2" })).toBeInTheDocument();
+      expect(screen.getByText("2")).toBeInTheDocument();
       expect(mockOnChange).toHaveBeenLastCalledWith(2);
     });
 
@@ -64,7 +70,7 @@ describe("CounterWithActions", () => {
 
       await user.click(screen.getByRole("button", { name: "action minus" }));
 
-      expect(screen.getByRole("heading", { name: "1" })).toBeInTheDocument();
+      expect(screen.getByText("1")).toBeInTheDocument();
     });
 
     it("should decrement the count after it has been incremented", async () => {
@@ -75,7 +81,7 @@ describe("CounterWithActions", () => {
       await user.click(screen.getByRole("button", { name: "action plus" }));
       await user.click(screen.getByRole("button", { name: "action minus" }));
 
-      expect(screen.getByRole("heading", { name: "2" })).toBeInTheDocument();
+      expect(screen.getByText("2")).toBeInTheDocument();
     });
 
     it("should not increment past the provided limit", async () => {
@@ -87,7 +93,7 @@ describe("CounterWithActions", () => {
       await user.click(screen.getByRole("button", { name: "action plus" }));
       await user.click(screen.getByRole("button", { name: "action plus" }));
 
-      expect(screen.getByRole("heading", { name: "2" })).toBeInTheDocument();
+      expect(screen.getByText("2")).toBeInTheDocument();
       expect(mockOnChange).toHaveBeenLastCalledWith(2);
     });
   });
