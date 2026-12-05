@@ -1,5 +1,7 @@
 # DShop
 
+**▶ Live demo:** [dshop.libonatis.com.ar](https://dshop.libonatis.com.ar/)
+
 ## Educational Purpose
 
 This project was created primarily for **educational and learning purposes**.  
@@ -574,4 +576,4 @@ AUTHOR: Diego Libonati
 
 ## App Link
 
-[`https://dshop.libonatis.com.ar/#/`](https://dshop.libonatis.com.ar/#/)
+[`https://dshop.libonatis.com.ar/`](https://dshop.libonatis.com.ar/)
