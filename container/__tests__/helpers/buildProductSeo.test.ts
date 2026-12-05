@@ -2,8 +2,6 @@ import type { Product } from "shared-core/sdk";
 
 import { buildProductSeo } from "@container/helpers/buildProductSeo";
 
-import { SITE_URL } from "@container/constants/vars";
-
 const makeProduct = (overrides: Partial<Product> = {}): Product => ({
   id: "1",
   name: "Blue Shirt",
@@ -85,36 +83,8 @@ describe("buildProductSeo", () => {
   });
 
   describe("structured data (JSON-LD)", () => {
-    it("should emit a Product schema with an absolute offer url and the untruncated description", () => {
-      const seo = buildProductSeo("1", makeProduct({ description: "x".repeat(200) }));
-
-      expect(seo.jsonLd).toMatchObject({
-        "@context": "https://schema.org",
-        "@type": "Product",
-        name: "Blue Shirt",
-        description: "x".repeat(200),
-        image: ["https://example.com/blue-1.png"],
-        offers: {
-          "@type": "Offer",
-          url: `${SITE_URL}/product/1`,
-          price: 50,
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-        },
-      });
-    });
-
-    it("should omit the image field when the product has no images", () => {
-      const seo = buildProductSeo("1", makeProduct({ images: [] }));
-
-      expect(seo.jsonLd).not.toHaveProperty("image");
-    });
-
-    it("should not mark up aggregateRating or review (randomized demo data)", () => {
-      const seo = buildProductSeo("1", makeProduct());
-
-      expect(seo.jsonLd).not.toHaveProperty("aggregateRating");
-      expect(seo.jsonLd).not.toHaveProperty("review");
+    it("should not emit Product structured data for a loaded product (demo store, not purchasable)", () => {
+      expect(buildProductSeo("1", makeProduct())).not.toHaveProperty("jsonLd");
     });
   });
 });

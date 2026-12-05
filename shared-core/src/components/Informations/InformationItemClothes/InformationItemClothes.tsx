@@ -1,10 +1,11 @@
-import { Fragment, useMemo } from "react";
+import { Fragment } from "react";
 
 import type { JSX } from "react";
 import type { InformationItemClothesProps } from "@shared-core/types/props";
 
 import RateStars from "@shared-core/components/Ratings/RateStars/RateStars";
 
+import { formatPrice } from "@shared-core/helpers/formatPrice";
 import { getFinalPriceByDiscount } from "@shared-core/helpers/getFinalPriceByDiscount";
 
 import "@shared-core/components/Informations/InformationItemClothes/InformationItemClothes.css";
@@ -21,7 +22,9 @@ const InformationItemClothes = ({
 }: InformationItemClothesProps): JSX.Element => {
   const maxStars = 5;
 
-  const finalPrice = useMemo(() => getFinalPriceByDiscount(price, discount), [discount, price]);
+  const roundedDiscount = Math.round(discount);
+  const hasDiscount = roundedDiscount > 0;
+  const finalPrice = hasDiscount ? getFinalPriceByDiscount(price, discount) : price;
 
   return (
     <div className={`information-item-clothes ${className}`}>
@@ -44,13 +47,13 @@ const InformationItemClothes = ({
       </div>
 
       <div className="information-item-clothes__price">
-        <p className="information-item-clothes__price-final">${finalPrice}</p>
+        <p className="information-item-clothes__price-final">{formatPrice(finalPrice)}</p>
 
-        {discount !== 0 && (
+        {hasDiscount && (
           <Fragment>
-            <p className="information-item-clothes__price-current">${price}</p>
+            <p className="information-item-clothes__price-current">{formatPrice(price)}</p>
             <div className="information-item-clothes__price-wrapper-discount">
-              <p className="information-item-clothes__price-discount">-{discount}%</p>
+              <p className="information-item-clothes__price-discount">-{roundedDiscount}%</p>
             </div>
           </Fragment>
         )}

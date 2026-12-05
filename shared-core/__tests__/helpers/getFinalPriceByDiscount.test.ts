@@ -16,17 +16,18 @@ describe("getFinalPriceByDiscount", () => {
       [200, 10, 180],
       [200, 50, 100],
       [100, 100, 0],
-      [99, 10, 90],
+      [99, 10, 89.1],
+      [29.99, 15.33, 25.392533],
       [0, 10, 0],
     ])(
       "should return %d discounted by %d percent as %d",
       (price: number, discount: number, expected: number) => {
-        expect(getFinalPriceByDiscount(price, discount)).toBe(expected);
+        expect(getFinalPriceByDiscount(price, discount)).toBeCloseTo(expected, 6);
       }
     );
 
-    it("should round the discounted price up to the next integer", () => {
-      expect(getFinalPriceByDiscount(99, 10)).toBe(90);
+    it("should never return more than the original price for a small discount", () => {
+      expect(getFinalPriceByDiscount(24.99, 0.94)).toBeLessThan(24.99);
     });
   });
 });
